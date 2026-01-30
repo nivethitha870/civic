@@ -1,70 +1,119 @@
-# Getting Started with Create React App
+# Civic Issue Portal
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive civic issue reporting and tracking system with AI-powered classification, clustering, and MongoDB storage.
 
-## Available Scripts
+## 🎨 Theme: Clean & Green Civic Tech
 
-In the project directory, you can run:
+- **Primary Color**: #1B5E20 (Dark Green)
+- **Secondary Color**: #4CAF50 (Green)
+- **Accent Color**: #0288D1 (Blue)
+- **Background**: #F5F7FA
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 🔐 Authentication
+- Role-based access (User/Admin)
+- Email validation
+- Password minimum 6 characters
+- Secure localStorage-based session
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 📝 User Dashboard
+- **Report Complaint**: Issue reporting with mandatory image upload and geo-tag validation
+- **Track Complaint**: Status tracking by Complaint ID with timeline
+- **Feedback**: Submit feedback for resolved complaints
 
-### `npm test`
+### 🤖 AI Classification & Clustering
+- Automatic category detection
+- Urgency scoring (High/Medium/Low)
+- Smart clustering of similar complaints
+- Urgency pattern analysis (learns from historical data)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 👨‍💼 Admin Dashboard
+- Table view of all complaints
+- Filter by category, urgency, status
+- Update status (Approve, Complete, Reject)
+- Escalate high-urgency issues
+- View clustering analysis
 
-### `npm run build`
+## 🚀 Setup Instructions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
+- Node.js (v14 or higher)
+- MongoDB running on `mongodb://localhost:27017/`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Backend Setup
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+cd server
+npm install
+npm start
+```
 
-### `npm run eject`
+Backend runs on `http://localhost:5000`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Frontend Setup
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+cd civic-issue-portal
+npm install
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Frontend runs on `http://localhost:3000`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📁 Project Structure
 
-## Learn More
+```
+civic-issue-portal/
+├── src/
+│   ├── components/
+│   │   ├── AppLayout.js       # Main layout with navigation
+│   │   └── ProtectedRoute.js  # Route protection
+│   ├── pages/
+│   │   ├── HomePage.js        # Landing page
+│   │   ├── LoginPage.js       # Login
+│   │   ├── SignupPage.js      # Signup
+│   │   ├── UserDashboard.js   # User dashboard (Report, Track, Feedback)
+│   │   └── AdminDashboard.js  # Admin table view
+│   ├── services/
+│   │   ├── api.js            # Axios configuration
+│   │   ├── auth.js           # Authentication service
+│   │   └── issues.js         # Complaint API calls
+│   └── App.js                # Main app with routes
+└── server/
+    ├── db.js                 # MongoDB connection
+    └── index.js              # Express backend with AI logic
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 📊 Status Flow
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Pending** → 🟡 Pending
+- **Approved** → 🔵 In Progress
+- **Completed** → 🟢 Resolved
+- **Rejected** → 🔴 Rejected
 
-### Code Splitting
+## 🔒 Security Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Role-based access control
+- Images stored in MongoDB
+- Geo-tag validation
+- Privacy-first design
 
-### Analyzing the Bundle Size
+## 📝 API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- `POST /api/complaints` - Create complaint
+- `GET /api/complaints` - List all complaints (admin)
+- `GET /api/complaints/:id` - Get complaint by ID
+- `PATCH /api/complaints/:id/status` - Update status
+- `POST /api/complaints/:id/feedback` - Submit feedback
+- `GET /api/clusters` - Get clustering analysis
 
-### Making a Progressive Web App
+## 🗄️ Database
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+MongoDB database: `civic_issue_portal`
+Collections:
+- `complaints` - Stores all complaint data including images
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built with React, Express, MongoDB, and AI-powered classification.
